@@ -1,17 +1,19 @@
 from flask import Flask, render_template, request, redirect
 from flask import session
 import mysql.connector
+import os
 
 app = Flask(__name__)
 app.secret_key = "secret123"
 
 def connect_db():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="nithya",
-        database="studyroom"
-    )
+    conn = mysql.connector.connect(
+    host=os.getenv("MYSQLHOST"),
+    user=os.getenv("MYSQLUSER"),
+    password=os.getenv("MYSQLPASSWORD"),
+    database=os.getenv("MYSQLDATABASE"),
+    port=os.getenv("MYSQLPORT")
+)
 
 from datetime import date
 
@@ -335,4 +337,5 @@ def my_bookings():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
